@@ -88,7 +88,7 @@ export default defineConfig({
       [
         {
           name: 'full-flow',
-          testMatch: '**/*.spec.full-flow.ts',
+          testMatch: '**/*.spec.ts',
           use: { trace: 'retain-on-failure' as const },
           dependencies: ['setup'],
         },

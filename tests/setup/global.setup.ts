@@ -1,4 +1,4 @@
-import test from '@playwright/test';
+import { test } from '@test';
 import { AuthUtils } from '@utils/auth';
 import { FileSystemUtils } from '@utils/file-system-utils';
 import { Utils } from '@utils/utils';

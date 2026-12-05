@@ -1,7 +1,7 @@
 export interface IBook {
   firstname: string;
   lastname: string;
-  totalprice: string;
+  totalprice: number;
   depositpaid: boolean;
   bookingdates: IBookingDates;
   additionalneeds?: string;
@@ -12,9 +12,7 @@ interface IBookingDates {
   checkout: string,
 }
 
-export interface IBookResponse {
+export interface IBooking {
   booking: IBook;
-  api?: {
-    id: string;
-  }
+  bookingid: number;
 }
