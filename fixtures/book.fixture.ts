@@ -1,3 +1,4 @@
+import { ApiResponse, ResponseParsed } from '@constants/api/api';
 import { IBook, IBooking } from '@constants/book';
 import { ApiFixtures } from './api.fixture';
 import { test as base } from '@playwright/test';
@@ -7,11 +8,11 @@ import { Report } from '@utils/report';
 interface IBookFixture extends ApiFixtures {
   bookFake: IBooking;
 
-  book: (book: IBooking) => Promise<IBooking>;
+  book: (book: IBooking) => Promise<ApiResponse<IBooking>>;
 
-  getBook: (id: number) => Promise<IBook>;
+  getBook: (id: number) => Promise<ApiResponse<IBook>>;
 
-  deleteBook: (id: number) => Promise<void>;
+  deleteBook: (id: number) => Promise<ApiResponse<ResponseParsed>>;
 }
 
 export const test = base.extend<IBookFixture>({
@@ -36,7 +37,7 @@ export const test = base.extend<IBookFixture>({
 
   deleteBook: async ({ bookApi }, use) => {
     await use(async (id: number) => {
-      await bookApi.deleteBook(id);
+      return await bookApi.deleteBook(id);
     });
   },
 });

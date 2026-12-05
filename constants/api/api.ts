@@ -8,6 +8,11 @@ export interface ResponseFormatted {
   responseFormatted: boolean;
 }
 
+export interface ApiResponse<T> {
+  statusCode: StatusCode;
+  body: T;
+}
+
 export enum ResponseFormat {
   BODY = 'body',
   JSON = 'json',
@@ -20,6 +25,10 @@ export enum HttpMethod {
   PATCH = 'patch',
   PUT = 'put',
   DELETE = 'delete',
+}
+
+export enum StatusCode {
+  OK = 200,
 }
 
 export interface RequestData {

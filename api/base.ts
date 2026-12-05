@@ -89,7 +89,7 @@ export abstract class ApiBase {
         }
 
         await Report.attachResponse(response);
-        return await ApiUtils.getResponseParsed(response);
+        return { statusCode, body: await ApiUtils.getResponseParsed(response) };
       } catch (error) {
         lastError = error;
         

@@ -1,4 +1,5 @@
 import { ApiBase } from '@api/base';
+import { ApiResponse, ResponseParsed } from '@constants/api/api';
 import { BOOKING_SERVICE_API, BOOKING_SERVICE_ENDPOINT } from '@constants/api/book-service';
 import { IBook, IBooking } from '@constants/book';
 import { Report } from '@utils/report';
@@ -6,7 +7,7 @@ import { Report } from '@utils/report';
 export class BookApi extends ApiBase {
   apiName = 'BookApi';
   
-  async createBook(book: IBooking): Promise<IBooking> {
+  async createBook(book: IBooking): Promise<ApiResponse<IBooking>> {
     return await Report.subStep('API: Create book', async () => {
       const response = await this.POST({
         resource: BOOKING_SERVICE_ENDPOINT,
@@ -23,13 +24,13 @@ export class BookApi extends ApiBase {
         },
       });
 
-      book.bookingid = response.bookingid;
+      book.bookingid = response.body.bookingid;
 
       return response;
     });
   }
 
-  async getBook(id: number): Promise<IBook> {
+  async getBook(id: number): Promise<ApiResponse<IBook>> {
     return await Report.subStep('API: Get book', async () => {
       return await this.GET({
         resource: BOOKING_SERVICE_API.book(id),
@@ -37,9 +38,9 @@ export class BookApi extends ApiBase {
     });
   }
 
-  async deleteBook(id: number) {
+  async deleteBook(id: number): Promise<ApiResponse<ResponseParsed>> {
     return await Report.subStep(`API: Delete book: ${id}`, async () => {
-      await this.DELETE({
+      return await this.DELETE({
         resource: BOOKING_SERVICE_API.book(id),
       });
     });

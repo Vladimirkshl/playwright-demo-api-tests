@@ -35,6 +35,7 @@ const getResponseFormat = (response: APIResponse): ResponseFormat => {
 
 const getResponseFormatted = async (response: APIResponse): Promise<ResponseFormatted> => {
   const responseParsed = await getResponseParsed(response);
+  
   return {
     url: response.url(),
     status: response.status(),
