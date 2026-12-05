@@ -1,7 +1,7 @@
 import playwright from 'playwright';
 
 import { APIRequestContext } from '@playwright/test';
-import { HttpMethod, RequestData } from '@constants/api';
+import { HttpMethod, RequestData } from '@constants/api/api';
 import { ApiUtils } from '@utils/api-utils';
 import { Utils } from '@utils/utils';
 import { Report } from '@utils/report';
@@ -27,6 +27,14 @@ export abstract class ApiBase {
     return this.sendRequest(HttpMethod.GET, request);
   }
 
+  async POST(request: RequestData) {
+    return this.sendRequest(HttpMethod.POST, request);
+  }
+
+  async DELETE(request: RequestData) {
+    return this.sendRequest(HttpMethod.DELETE, request);
+  }
+
   private async sendRequest(method: HttpMethod, request: RequestData) {
     const requestContext = ApiBase.getRequestContext();
 
@@ -38,7 +46,9 @@ export abstract class ApiBase {
     request: RequestData, 
     requestContext: Promise<APIRequestContext>
   ) {
-    const apiEndpoint = `${process.env.API_ENDPOINT}${request.resource}`;
+    const baseUrl = process.env.API_ENDPOINT?.replace(/\/+$/, '');
+    const resource = request.resource?.replace(/^\/+/, '');
+    const apiEndpoint = `${baseUrl}${resource ? `/${resource}` : ''}`;
     request.failOnStatusCode = request.failOnStatusCode ?? true;
     request.is4xxRetryable = request.is4xxRetryable ?? false;
     const requestName = `API Request | ${request.name ?? this.apiName} | ${method.toUpperCase()}`;

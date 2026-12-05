@@ -8,7 +8,7 @@ export class AuthUtils {
   }
 
   static async authenticate(request: APIRequestContext): Promise<void> {
-    const response = await request.post(`${process.env.API_ENDPOINT}auth`, {
+    const response = await request.post(`${process.env.API_ENDPOINT}/auth`, {
       data: {
         username: process.env.AUTH_USER_NAME,
         password: process.env.AUTH_PASSWORD,

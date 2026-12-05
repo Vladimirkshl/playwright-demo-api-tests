@@ -1,4 +1,5 @@
-import { ResponseFormat, ResponseFormatted } from '@constants/api';
+import { BookApi } from '@api/book-service/book-api';
+import { ResponseFormat, ResponseFormatted } from '@constants/api/api';
 import { ContentType } from '@constants/common';
 import { APIResponse } from '@playwright/test';
 
@@ -46,4 +47,12 @@ const getResponseFormatted = async (response: APIResponse): Promise<ResponseForm
 export class ApiUtils {
   static getResponseFormatted = getResponseFormatted;
   static getResponseParsed = getResponseParsed;
+
+  /* API COLLECTIONS */
+
+  static apis() {
+    return {
+      bookApi: () => new BookApi(),
+    };
+  }
 }
