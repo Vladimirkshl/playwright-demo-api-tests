@@ -30,10 +30,11 @@ export class BookApi extends ApiBase {
     });
   }
 
-  async getBook(id: number): Promise<ApiResponse<IBook>> {
+  async getBook(id: number, failOnStatusCode = true): Promise<ApiResponse<IBook>> {
     return await Report.subStep('API: Get book', async () => {
       return await this.GET({
         resource: BOOKING_SERVICE_API.book(id),
+        failOnStatusCode: failOnStatusCode,
       }); 
     });
   }

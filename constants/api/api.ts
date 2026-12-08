@@ -19,6 +19,10 @@ export enum ResponseFormat {
   TEXT = 'text',
 }
 
+export enum ResponseMessage {
+  NOT_FOUND = 'Not Found',
+}
+
 export enum HttpMethod {
   GET = 'get',
   POST = 'post',
@@ -29,6 +33,7 @@ export enum HttpMethod {
 
 export enum StatusCode {
   OK = 200,
+  NOT_FOUND = 404,
 }
 
 export interface RequestData {

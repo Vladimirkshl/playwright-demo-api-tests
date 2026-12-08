@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 
 export class FakeSimple {
   static boolean = (probability = 0.5): boolean => faker.datatype.boolean(probability);
+  static number = (min: number, max: number): number => faker.number.int({ min, max });
 
   static firstName = (): string => faker.person.firstName();
   static lastName = (): string => faker.person.lastName();
