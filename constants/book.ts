@@ -1,3 +1,5 @@
+import { IFailOnStatusCode } from '@constants/common';
+
 export interface IBook {
   firstname: string;
   lastname: string;
@@ -12,7 +14,7 @@ interface IBookingDates {
   checkout: string,
 }
 
-export interface IBooking {
+export interface IBooking extends IFailOnStatusCode {
   booking: IBook;
   bookingid: number;
 }

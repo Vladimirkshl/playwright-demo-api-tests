@@ -1,6 +1,6 @@
 import { APIRequestContext } from '@playwright/test';
 import path from 'path';
-import { FileSystemUtils } from './file-system-utils';
+import { FileSystemUtils } from '@utils/file-system-utils';
 
 export class AuthUtils {
   static getAuthFilePath(): string {

@@ -1,5 +1,5 @@
 import { IBooking } from '@constants/book';
-import { FakeSimple } from './fake-simple';
+import { FakeSimple } from '@fake/fake-simple';
 import { Utils } from '@utils/utils';
 import { DateFormat } from '@constants/common';
 
@@ -20,4 +20,11 @@ export const getFakeBook = (): IBooking => {
     },
     bookingid: null,
   };
+};
+
+export const getFakeBookNotFound = (book: IBooking): IBooking => {
+  book.bookingid = FakeSimple.number(1000, 999999);
+  book.failOnStatusCode = false;
+
+  return book;
 };
