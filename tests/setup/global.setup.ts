@@ -8,6 +8,13 @@ test.describe.configure({ mode: 'serial' });
 test('Booker authentication', async ({ request }) => {
   const authFilePath = AuthUtils.getAuthFilePath();
 
+  console.log({
+    CI: process.env.CI,
+    ENV: process.env.ENV,
+    authFilePath,
+    authFileExists: FileSystemUtils.doesPathExist(authFilePath),
+  });
+
   test.skip(
     !process.env.CI && FileSystemUtils.doesPathExist(authFilePath),
     'Skipping authentication (session is valid for 10 minutes)'
