@@ -78,10 +78,6 @@ export default defineConfig({
         name: 'setup',
         testMatch: '**/global.setup.ts',
       },
-      {
-        name: 'cleanup-db',
-        testMatch: '**/db.cleanup.ts',
-      },
     ];
 
     const bookerProject =
