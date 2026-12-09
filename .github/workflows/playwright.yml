@@ -18,6 +18,8 @@ jobs:
     env:
       ENV: ${{ secrets.ENV }}
 
+      API_ENDPOINT: 'https://restful-booker.herokuapp.com'
+
       BUILD_ID: 'CI_${{ github.run_number }}'
 
       AUTH_USER_NAME: ${{ secrets.AUTH_USER_NAME }}
