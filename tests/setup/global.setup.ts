@@ -10,7 +10,7 @@ test('Booker authentication', async ({ request }) => {
 
   test.skip(
     !process.env.CI && FileSystemUtils.doesPathExist(authFilePath),
-    'Skipping authentication (session is valid for 30 days)'
+    'Skipping authentication (session is valid for 10 minutes)'
   );
   
   await AuthUtils.authenticate(request);
