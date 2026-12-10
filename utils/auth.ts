@@ -18,7 +18,8 @@ export class AuthUtils {
     if (!response.ok()) {
       throw new Error(`Authentication failed: ${response.status()} ${await response.text()}`);
     };
-
+    
+    FileSystemUtils.createFolder(path.dirname(this.getAuthFilePath()));
     FileSystemUtils.writeFile(this.getAuthFilePath(), await response.text());
   }
 }

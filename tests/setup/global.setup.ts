@@ -23,4 +23,7 @@ test('Setting up BUILD_ID, BOOKER_API_TOKEN', async ({}) => {
     FileSystemUtils.readFile(AuthUtils.getAuthFilePath()) as string
   );
   process.env.API_TOKEN = bookerAuthSession.token;
+
+  console.log(process.env.API_TOKEN);
+  console.log(bookerAuthSession.token);
 });
