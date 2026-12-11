@@ -10,6 +10,12 @@ export class FileSystemUtils {
     return fs.existsSync(path);
   }
 
+  static createFolder(folderPath: string): void {
+    if (!this.doesPathExist(folderPath)) {
+      fs.mkdirSync(folderPath, { recursive: true });
+    }
+  }
+
   static writeFile(filePath: string, content: string): void {
     fs.writeFileSync(filePath, content);
   }
