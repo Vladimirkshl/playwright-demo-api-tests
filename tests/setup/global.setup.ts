@@ -16,7 +16,6 @@ test('Booker authentication', async ({ request }) => {
   await AuthUtils.authenticate(request);
 });
 
-/* 
 test('Setting up BUILD_ID, BOOKER_API_TOKEN', async ({}) => {
   process.env.BUILD_ID ||= `${process.env.CI ? 'CI_' : ''}${Utils.getCurrentDateTime()}`;
   
@@ -24,26 +23,4 @@ test('Setting up BUILD_ID, BOOKER_API_TOKEN', async ({}) => {
     FileSystemUtils.readFile(AuthUtils.getAuthFilePath()) as string
   );
   process.env.API_TOKEN = bookerAuthSession.token;
-
-  console.log(process.env.API_TOKEN);
-  console.log(bookerAuthSession.token);
-});
-**/
-
-test('Setting up BUILD_ID, BOOKER_API_TOKEN', async () => {
-  const authFilePath = AuthUtils.getAuthFilePath();
-  const authFileContent = FileSystemUtils.readFile(authFilePath);
-
-  console.log('Auth file path:', authFilePath);
-  console.log('Auth file content:', authFileContent);
-
-  const bookerAuthSession = JSON.parse(authFileContent as string);
-
-  console.log('Parsed auth session:', bookerAuthSession);
-  console.log('Session token:', bookerAuthSession.token);
-
-  process.env.BUILD_ID ||= `${process.env.CI ? 'CI_' : ''}${Utils.getCurrentDateTime()}`;
-  process.env.API_TOKEN = bookerAuthSession.token;
-
-  console.log('API_TOKEN:', process.env.API_TOKEN);
 });
