@@ -1,10 +1,12 @@
 import { IBook, IBooking } from '@constants/book';
-import { ServicBase } from '@api/book-service/service-base';
+import { ServicBase } from '@api/service-base';
 import { Report } from '@utils/report';
 import { ApiResponse, ResponseMessage, ResponseParsed, StatusCode } from '@constants/api/api';
+import { SchemaValidator } from '@utils/schema-validator';
+import { createBookingResponseSchema, getBookResponseSchema } from '@schemas/book-service/book.schema';
 
 export class BookApiAssertions extends ServicBase {
-  async created(response: ApiResponse<IBooking>, book: IBooking) {
+  async create(response: ApiResponse<IBooking>, book: IBooking) {
     await Report.subStep('Assert [Created] book response', async () => {
       await this.expectToEqual(response.statusCode, StatusCode.OK);
 
@@ -16,7 +18,9 @@ export class BookApiAssertions extends ServicBase {
       await this.expectToEqual(response.body.booking.bookingdates.checkin, book.booking.bookingdates.checkin);
       await this.expectToEqual(response.body.booking.bookingdates.checkout, book.booking.bookingdates.checkout);
       if (book.booking.additionalneeds) await this.expectToEqual(response.body.booking.additionalneeds, book.booking.additionalneeds);
-    });  
+
+      await this.assertIsSchemaMatched(SchemaValidator.validate(response.body, createBookingResponseSchema));
+    });
   }
 
   async get(response: ApiResponse<IBook>, book: IBooking) {
@@ -30,6 +34,8 @@ export class BookApiAssertions extends ServicBase {
       await this.expectToEqual(response.body.bookingdates.checkin, book.booking.bookingdates.checkin);
       await this.expectToEqual(response.body.bookingdates.checkout, book.booking.bookingdates.checkout);
       if (book.booking.additionalneeds) await this.expectToEqual(response.body.additionalneeds, book.booking.additionalneeds);
+      
+      await this.assertIsSchemaMatched(SchemaValidator.validate(response.body, getBookResponseSchema));
     });
   }
 
