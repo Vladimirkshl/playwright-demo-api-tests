@@ -14,6 +14,7 @@
       "@test": ["./fixtures/base.fixture"],
       "@fixtures/*": ["./fixtures/*"],
       "@utils/*": ["./utils/*"],
+      "@schemas/*": ["./schemas/*"],
     },
     "allowSyntheticDefaultImports": true,
     "strictNullChecks": false,

@@ -7,7 +7,7 @@ test('Create book', async ({ book, bookFake, getBook, bookApiAssertion, deleteBo
   const bookResponse = await book(bookFake);
 
   await Report.step('Assert [Response] book has been created', async () => {
-    await bookApiAssertion.created(bookResponse, bookFake);
+    await bookApiAssertion.create(bookResponse, bookFake);
   });
 
   let response: ApiResponse<IBook>;
