@@ -7,10 +7,11 @@ import { Report } from '@utils/report';
 export class BookApi extends ApiBase {
   apiName = 'BookApi';
   
-  async createBook(book: IBooking): Promise<ApiResponse<IBooking>> {
+  async createBook(book: IBooking, failOnStatusCode = true): Promise<ApiResponse<IBooking>> {
     return await Report.subStep('API: Create book', async () => {
       const response = await this.POST({
         resource: BOOKING_SERVICE_ENDPOINT,
+        failOnStatusCode: failOnStatusCode,
         data: {
           firstname: book.booking.firstname,
           lastname: book.booking.lastname,
