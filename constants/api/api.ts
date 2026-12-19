@@ -21,6 +21,7 @@ export enum ResponseFormat {
 
 export enum ResponseMessage {
   NOT_FOUND = 'Not Found',
+  INTERNAL_SERVER_ERROR = 'Internal Server Error',
 }
 
 export enum HttpMethod {
@@ -34,6 +35,7 @@ export enum HttpMethod {
 export enum StatusCode {
   OK = 200,
   NOT_FOUND = 404,
+  INTERNAL_SERVER_ERROR = 500,
 }
 
 export interface RequestData {

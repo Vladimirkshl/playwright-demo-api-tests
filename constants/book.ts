@@ -1,7 +1,7 @@
 import { IFailOnStatusCode } from '@constants/common';
 
 export interface IBook {
-  firstname: string;
+  firstname?: string | unknown;
   lastname: string;
   totalprice: number;
   depositpaid: boolean;

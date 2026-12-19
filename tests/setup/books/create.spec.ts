@@ -21,10 +21,18 @@ test('Create book', async ({ book, bookFake, getBook, bookApiAssertion, deleteBo
   });
 });
 
-test('Get book which doesn\'t exist', async ({ getBook, bookApiAssertion, bookFakeNotFound }) => {
+test('Create book > Validation [500 internal server error]', async ({ book, bookFakeInvalid, bookApiAssertion }) => {
+  let response: ApiResponse<ResponseParsed>;
+  await Report.step('Assert [Internal Server Error] is returned', async () => {
+    response = await book(bookFakeInvalid, bookFakeInvalid.failOnStatusCode);
+    await bookApiAssertion.serverError(response);
+  });
+});
+
+test('Get book > Validation [404 not found]', async ({ getBook, bookApiAssertion, bookFakeNotFound }) => {
   let response: ApiResponse<ResponseParsed>;
   await Report.step('Assert [Not Found] response is returned by GET', async () => {
     response = await getBook(bookFakeNotFound.bookingid, bookFakeNotFound.failOnStatusCode);
-    await bookApiAssertion.getNotFound(response);
+    await bookApiAssertion.notFound(response);
   });
 });

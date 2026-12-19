@@ -11,7 +11,7 @@ export class BookApiAssertions extends ServicBase {
       await this.expectToEqual(response.statusCode, StatusCode.OK);
 
       await this.expectToEqual(response.body.bookingid, book.bookingid);
-      await this.expectToEqual(response.body.booking.firstname, book.booking.firstname);
+      await this.expectToEqual(response.body.booking.firstname as string, book.booking.firstname as string);
       await this.expectToEqual(response.body.booking.lastname, book.booking.lastname);
       await this.expectToEqual(response.body.booking.totalprice, book.booking.totalprice);
       await this.expectToEqual(response.body.booking.depositpaid, book.booking.depositpaid);
@@ -27,7 +27,7 @@ export class BookApiAssertions extends ServicBase {
     await Report.subStep('Assert [Get] book response', async () => {
       await this.expectToEqual(response.statusCode, StatusCode.OK);
 
-      await this.expectToEqual(response.body.firstname, book.booking.firstname);
+      await this.expectToEqual(response.body.firstname as string, book.booking.firstname as string);
       await this.expectToEqual(response.body.lastname, book.booking.lastname);
       await this.expectToEqual(response.body.totalprice, book.booking.totalprice);
       await this.expectToEqual(response.body.depositpaid, book.booking.depositpaid);
@@ -39,11 +39,19 @@ export class BookApiAssertions extends ServicBase {
     });
   }
 
-  async getNotFound(response: ApiResponse<ResponseParsed>) {
+  async notFound(response: ApiResponse<ResponseParsed>) {
     await Report.subStep('Assert GET [Not Found] response', async () => {
       await this.expectToEqual(response.statusCode, StatusCode.NOT_FOUND);
 
       await this.expectToEqual(response.body as string, ResponseMessage.NOT_FOUND);
+    });
+  }
+
+  async serverError(response: ApiResponse<ResponseParsed>) {
+    await Report.subStep('Assert POST [Internal Server Error]', async () => {
+      await this.expectToEqual(response.statusCode, StatusCode.INTERNAL_SERVER_ERROR);
+      
+      await this.expectToEqual(response.body as string, ResponseMessage.INTERNAL_SERVER_ERROR);
     });
   }
 }

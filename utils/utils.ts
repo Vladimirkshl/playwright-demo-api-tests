@@ -20,4 +20,8 @@ export class Utils {
   static async pause(seconds = 1) {
     return new Promise((resolve) => setTimeout(resolve, seconds * 1000));
   }
+
+  static getRandomMember = <T>(arr: T[]): T => {
+    return arr[Math.round(Math.random() * arr.length)];
+  };
 }
