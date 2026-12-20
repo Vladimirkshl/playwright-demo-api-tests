@@ -10,11 +10,11 @@ interface IBookFixture extends ApiFixtures {
   bookFakeNotFound: IBooking;
   bookFakeInvalid: IBooking;
 
-  book: (book: IBooking, failOnStatusCode?: boolean) => Promise<ApiResponse<IBooking>>;
+  postBook: (book: IBooking, failOnStatusCode?: boolean) => Promise<ApiResponse<IBooking>>;
 
   getBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<IBook>>;
 
-  deleteBook: (id: number) => Promise<ApiResponse<ResponseParsed>>;
+  deleteBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<ResponseParsed>>;
 }
 
 export const test = base.extend<IBookFixture>({
@@ -36,7 +36,7 @@ export const test = base.extend<IBookFixture>({
     await use(fakeInvalid);
   },
 
-  book: async ({ bookApi }, use) => {
+  postBook: async ({ bookApi }, use) => {
     await use(async (book: IBooking, failOnStatusCode) => {
       Report.attachJson('Book', book);
       return await bookApi.createBook(book, failOnStatusCode);
@@ -50,8 +50,8 @@ export const test = base.extend<IBookFixture>({
   },
 
   deleteBook: async ({ bookApi }, use) => {
-    await use(async (id: number) => {
-      return await bookApi.deleteBook(id);
+    await use(async (id: number, failOnStatusCode) => {
+      return await bookApi.deleteBook(id, failOnStatusCode);
     });
   },
 });

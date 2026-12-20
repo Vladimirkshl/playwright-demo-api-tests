@@ -40,10 +40,11 @@ export class BookApi extends ApiBase {
     });
   }
 
-  async deleteBook(id: number): Promise<ApiResponse<ResponseParsed>> {
+  async deleteBook(id: number, failOnStatusCode = true): Promise<ApiResponse<ResponseParsed>> {
     return await Report.subStep(`API: Delete book: ${id}`, async () => {
       return await this.DELETE({
         resource: BOOKING_SERVICE_API.book(id),
+        failOnStatusCode: failOnStatusCode,
       });
     });
   }

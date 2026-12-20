@@ -23,6 +23,14 @@ export class BookApiAssertions extends ServicBase {
     });
   }
 
+  async delete(response: ApiResponse<ResponseParsed>) {
+    await Report.subStep('Assert [Delete] book response', async () => {
+      await this.expectToEqual(response.statusCode, StatusCode.CREATED);
+      
+      await this.expectToEqual(response.body as string, ResponseMessage.CREATED);
+    });
+  }
+
   async get(response: ApiResponse<IBook>, book: IBooking) {
     await Report.subStep('Assert [Get] book response', async () => {
       await this.expectToEqual(response.statusCode, StatusCode.OK);
@@ -36,6 +44,14 @@ export class BookApiAssertions extends ServicBase {
       if (book.booking.additionalneeds) await this.expectToEqual(response.body.additionalneeds, book.booking.additionalneeds);
       
       await this.assertIsSchemaMatched(SchemaValidator.validate(response.body, getBookResponseSchema));
+    });
+  }
+
+  async methodNotAllowed(response: ApiResponse<ResponseParsed>) {
+    await Report.subStep('Assert DELETE [Method Not Allowed] response', async () => {
+      await this.expectToEqual(response.statusCode, StatusCode.METHOD_NOT_ALLOWED);
+
+      await this.expectToEqual(response.body as string, ResponseMessage.METHOD_NOT_ALLOWED);
     });
   }
 
