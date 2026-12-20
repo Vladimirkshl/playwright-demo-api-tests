@@ -20,7 +20,9 @@ export enum ResponseFormat {
 }
 
 export enum ResponseMessage {
+  CREATED = 'Created',
   NOT_FOUND = 'Not Found',
+  METHOD_NOT_ALLOWED = 'Method Not Allowed',
   INTERNAL_SERVER_ERROR = 'Internal Server Error',
 }
 
@@ -34,7 +36,9 @@ export enum HttpMethod {
 
 export enum StatusCode {
   OK = 200,
+  CREATED = 201,
   NOT_FOUND = 404,
+  METHOD_NOT_ALLOWED = 405,
   INTERNAL_SERVER_ERROR = 500,
 }
 
