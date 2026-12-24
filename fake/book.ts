@@ -31,8 +31,7 @@ export const getFakeBookNotFound = (book: IBooking): IBooking => {
 };
 
 export const getFakeBookInvalid = (book: IBooking): IBooking => {
-  if (FakeSimple.boolean()) book.booking.firstname = Fake.simpleInvalid.data(); 
-  else delete book.booking.firstname;
+  book.booking.firstname = Fake.simpleInvalid.data(); 
   book.failOnStatusCode = false;
   
   return book;

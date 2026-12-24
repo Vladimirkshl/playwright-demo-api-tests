@@ -39,8 +39,8 @@ export const test = base.extend<IBookFixture>({
     await use(fakeNotFound);
   },
 
-  bookFakeInvalid: async ({ bookFake }, use) => {
-    const fakeInvalid = Fake.bookInvalid(bookFake);
+  bookFakeInvalid: async ({}, use) => {
+    const fakeInvalid = Fake.bookInvalid(Fake.book());
     Report.attachJson('Fake Book not found', fakeInvalid);
     await use(fakeInvalid);
   },

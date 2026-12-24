@@ -44,6 +44,7 @@ export class BookApi extends ApiBase {
     return await Report.subStep(`API: Put book: ${id}`, async () => {
       return await this.PUT({
         resource: BOOKING_SERVICE_API.book(id),
+        failOnStatusCode: book.failOnStatusCode,
         data: {
           firstname: book.booking.firstname,
           lastname: book.booking.lastname,
