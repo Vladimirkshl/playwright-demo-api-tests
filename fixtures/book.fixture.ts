@@ -7,12 +7,15 @@ import { Report } from '@utils/report';
 
 interface IBookFixture extends ApiFixtures {
   bookFake: IBooking;
+  bookFakeToEdit: IBooking;
   bookFakeNotFound: IBooking;
   bookFakeInvalid: IBooking;
 
+  getBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<IBook>>;
+
   postBook: (book: IBooking, failOnStatusCode?: boolean) => Promise<ApiResponse<IBooking>>;
 
-  getBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<IBook>>;
+  putBook: (id: number, bookToEdit: IBooking) => Promise<ApiResponse<IBook>>;
 
   deleteBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<ResponseParsed>>;
 }
@@ -22,6 +25,12 @@ export const test = base.extend<IBookFixture>({
     const book = Fake.book();
     Report.attachJson('Fake Book', book);
     await use(book);
+  },
+
+  bookFakeToEdit: async ({}, use) => {
+    const fakeToEdit = Fake.book();
+    Report.attachJson('Fake Book to Edit', fakeToEdit);
+    await use(fakeToEdit);
   },
 
   bookFakeNotFound: async ({ bookFake }, use) => {
@@ -36,6 +45,12 @@ export const test = base.extend<IBookFixture>({
     await use(fakeInvalid);
   },
 
+  getBook: async ({ bookApi }, use) => {
+    await use(async (id: number, failOnStatusCode) => {
+      return await bookApi.getBook(id, failOnStatusCode);
+    });
+  },
+
   postBook: async ({ bookApi }, use) => {
     await use(async (book: IBooking, failOnStatusCode) => {
       Report.attachJson('Book', book);
@@ -43,10 +58,11 @@ export const test = base.extend<IBookFixture>({
     }); 
   },
 
-  getBook: async ({ bookApi }, use) => {
-    await use(async (id: number, failOnStatusCode) => {
-      return await bookApi.getBook(id, failOnStatusCode);
-    });
+  putBook: async ({ bookApi }, use) => {
+    await use(async (id: number, bookToEdit: IBooking) => {
+      Report.attachJson('Book', bookToEdit);
+      return await bookApi.putBook(id, bookToEdit);
+    }); 
   },
 
   deleteBook: async ({ bookApi }, use) => {

@@ -31,6 +31,10 @@ export abstract class ApiBase {
     return this.sendRequest(HttpMethod.POST, request);
   }
 
+  async PUT(request: RequestData) {
+    return this.sendRequest(HttpMethod.PUT, request);
+  }
+
   async DELETE(request: RequestData) {
     return this.sendRequest(HttpMethod.DELETE, request);
   }
