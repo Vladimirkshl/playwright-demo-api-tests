@@ -22,6 +22,6 @@ export class Utils {
   }
 
   static getRandomMember = <T>(arr: T[]): T => {
-    return arr[Math.round(Math.random() * arr.length)];
+    return arr[Math.floor(Math.random() * arr.length)];
   };
 }

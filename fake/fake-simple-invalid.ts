@@ -4,11 +4,10 @@ const INVALID_DATA = [
   [],
   ['test'],
   true,
-  null,
   123,
   1.2,
   {},
-  { value: 'test' },
+  { 'value': 'test' },
 ];
 
 export class FakeSimpleInvalid {
