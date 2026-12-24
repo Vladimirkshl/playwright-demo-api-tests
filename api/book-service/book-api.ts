@@ -7,6 +7,15 @@ import { Report } from '@utils/report';
 export class BookApi extends ApiBase {
   apiName = 'BookApi';
   
+  async getBook(id: number, failOnStatusCode = true): Promise<ApiResponse<IBook>> {
+    return await Report.subStep('API: Get book', async () => {
+      return await this.GET({
+        resource: BOOKING_SERVICE_API.book(id),
+        failOnStatusCode: failOnStatusCode,
+      }); 
+    });
+  }
+
   async createBook(book: IBooking, failOnStatusCode = true): Promise<ApiResponse<IBooking>> {
     return await Report.subStep('API: Create book', async () => {
       const response = await this.POST({
@@ -31,12 +40,22 @@ export class BookApi extends ApiBase {
     });
   }
 
-  async getBook(id: number, failOnStatusCode = true): Promise<ApiResponse<IBook>> {
-    return await Report.subStep('API: Get book', async () => {
-      return await this.GET({
+  async putBook(id: number, book: IBooking): Promise<ApiResponse<IBook>> {
+    return await Report.subStep(`API: Put book: ${id}`, async () => {
+      return await this.PUT({
         resource: BOOKING_SERVICE_API.book(id),
-        failOnStatusCode: failOnStatusCode,
-      }); 
+        data: {
+          firstname: book.booking.firstname,
+          lastname: book.booking.lastname,
+          totalprice: book.booking.totalprice,
+          depositpaid: book.booking.depositpaid,
+          bookingdates: {
+            checkin: book.booking.bookingdates.checkin,
+            checkout: book.booking.bookingdates.checkout,
+          },
+          additionalneeds: book.booking.additionalneeds,
+        },
+      });
     });
   }
 
