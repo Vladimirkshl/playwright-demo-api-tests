@@ -26,7 +26,6 @@ test('Update book via PUT method', async ({ postBook, bookFake, bookFakeToEdit, 
 test('Update book via PUT method > Validation [500 internal server error]', async ({ postBook, bookFake, getBook, deleteBook, bookFakeInvalid, putBook, bookApiAssertion }) => {
   const book = await postBook(bookFake);
 
-  console.log(bookFakeInvalid);
   let putBookResponse: ApiResponse<ResponseParsed>;
   await Report.step('Assert [Internal Server Error] is returned', async () => {
     putBookResponse = await putBook(book.body.bookingid, bookFakeInvalid);
@@ -41,5 +40,14 @@ test('Update book via PUT method > Validation [500 internal server error]', asyn
 
   await Report.step('Cleanup [Book]', async () => {
     await deleteBook(book.body.bookingid);
+  });
+});
+
+test('Update book not found via PUT method > Validation [405 method is not allowed]', async ({ bookFakeNotFound, bookFakeToEdit, putBook, bookApiAssertion }) => {
+  let putBookResponse: ApiResponse<ResponseParsed>;
+  await Report.step('Assert [Internal Server Error] is returned', async () => {
+    bookFakeToEdit.failOnStatusCode = false;
+    putBookResponse = await putBook(bookFakeNotFound.bookingid, bookFakeToEdit);
+    await bookApiAssertion.methodNotAllowed(putBookResponse);
   });
 });
