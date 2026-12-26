@@ -17,6 +17,8 @@ interface IBookFixture extends ApiFixtures {
 
   putBook: (id: number, bookToEdit: IBooking) => Promise<ApiResponse<IBook>>;
 
+  patchBook: (id: number, bookToEdit: IBooking) => Promise<ApiResponse<IBook>>;
+
   deleteBook: (id: number, failOnStatusCode?: boolean) => Promise<ApiResponse<ResponseParsed>>;
 }
 
@@ -63,6 +65,13 @@ export const test = base.extend<IBookFixture>({
       Report.attachJson('Book', bookToEdit);
       return await bookApi.putBook(id, bookToEdit);
     }); 
+  },
+
+  patchBook: async ({ bookApi }, use) => {
+    await use(async (id: number, bookToEdit: IBooking) => {
+      Report.attachJson('Book', bookToEdit);
+      return await bookApi.patchBook(id, bookToEdit);
+    });
   },
 
   deleteBook: async ({ bookApi }, use) => {
