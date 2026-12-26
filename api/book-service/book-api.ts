@@ -60,6 +60,26 @@ export class BookApi extends ApiBase {
     });
   }
 
+  async patchBook(id: number, book: IBooking): Promise<ApiResponse<IBook>> {
+    return await Report.subStep(`API: Put book: ${id}`, async () => {
+      return await this.PATCH({
+        resource: BOOKING_SERVICE_API.book(id),
+        failOnStatusCode: book.failOnStatusCode,
+        data: {
+          firstname: book.booking.firstname,
+          lastname: book.booking.lastname,
+          totalprice: book.booking.totalprice,
+          depositpaid: book.booking.depositpaid,
+          bookingdates: {
+            checkin: book.booking.bookingdates.checkin,
+            checkout: book.booking.bookingdates.checkout,
+          },
+          additionalneeds: book.booking.additionalneeds,
+        },
+      });
+    });
+  }
+
   async deleteBook(id: number, failOnStatusCode = true): Promise<ApiResponse<ResponseParsed>> {
     return await Report.subStep(`API: Delete book: ${id}`, async () => {
       return await this.DELETE({

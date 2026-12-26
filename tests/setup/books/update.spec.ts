@@ -51,3 +51,32 @@ test('Update book not found via PUT method > Validation [405 method is not allow
     await bookApiAssertion.methodNotAllowed(putBookResponse);
   });
 });
+
+test('Update book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
+  const book = await postBook(bookFake);
+
+  let patchBookResponse: ApiResponse<IBook>;
+  await Report.step('Assert patch [Book]', async () => {
+    patchBookResponse = await patchBook(book.body.bookingid, bookFakeToEdit);
+    await bookApiAssertion.get(patchBookResponse, bookFakeToEdit);
+  });
+
+  let getBookResponse: ApiResponse<IBook>;
+  await Report.step('Assert [Book] is returned by GET', async () => {
+    getBookResponse = await getBook(book.body.bookingid);
+    await bookApiAssertion.get(getBookResponse, bookFakeToEdit);
+  });
+
+  await Report.step('Cleanup [Book]', async () => {
+    await deleteBook(book.body.bookingid);
+  });
+});
+
+test('Update book not found via PATCH method > Validation [405 method is not allowed]', async ({ bookFakeNotFound, bookFakeToEdit, patchBook, bookApiAssertion }) => {
+  let patchBookResponse: ApiResponse<ResponseParsed>;
+  await Report.step('Assert [Internal Server Error] is returned', async () => {
+    bookFakeToEdit.failOnStatusCode = false;
+    patchBookResponse = await patchBook(bookFakeNotFound.bookingid, bookFakeToEdit);
+    await bookApiAssertion.methodNotAllowed(patchBookResponse);
+  });
+});
