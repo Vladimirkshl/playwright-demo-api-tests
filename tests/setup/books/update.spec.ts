@@ -2,6 +2,7 @@ import { ApiResponse, ResponseParsed } from '@constants/api/api';
 import { IBook } from '@constants/book';
 import { test } from '@test';
 import { Report } from '@utils/report';
+import { Utils } from '@utils/utils';
 
 test('Update book via PUT method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, putBook, deleteBook }) => {
   const book = await postBook(bookFake);
@@ -52,7 +53,7 @@ test('Update book not found via PUT method > Validation [405 method is not allow
   });
 });
 
-test('Update book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
+test('Update identical book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
   const book = await postBook(bookFake);
 
   let patchBookResponse: ApiResponse<IBook>;
@@ -65,6 +66,27 @@ test('Update book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit
   await Report.step('Assert [Book] is returned by GET', async () => {
     getBookResponse = await getBook(book.body.bookingid);
     await bookApiAssertion.get(getBookResponse, bookFakeToEdit);
+  });
+
+  await Report.step('Cleanup [Book]', async () => {
+    await deleteBook(book.body.bookingid);
+  });
+});
+
+test('Update full book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
+  const book = await postBook(bookFake);
+  Object.assign(book.body.booking, Utils.getRandomProperty(bookFakeToEdit.booking));
+
+  let patchBookResponse: ApiResponse<IBook>;
+  await Report.step('Assert patch [Book]', async () => {
+    patchBookResponse = await patchBook(book.body.bookingid, book.body);
+    await bookApiAssertion.get(patchBookResponse, book.body);
+  });
+
+  let getBookResponse: ApiResponse<IBook>;
+  await Report.step('Assert [Book] is returned by GET', async () => {
+    getBookResponse = await getBook(book.body.bookingid);
+    await bookApiAssertion.get(getBookResponse, book.body);
   });
 
   await Report.step('Cleanup [Book]', async () => {
