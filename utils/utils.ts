@@ -21,6 +21,16 @@ export class Utils {
     return new Promise((resolve) => setTimeout(resolve, seconds * 1000));
   }
 
+  /* COLLECTIONS */
+
+  static getRandomProperty = <T extends object>(obj: T): Partial<T> => {
+    const key = this.getRandomMember(Object.keys(obj)) as keyof T;
+
+    return {
+      [key]: obj[key],
+    } as Partial<T>;
+  };
+  
   static getRandomMember = <T>(arr: T[]): T => {
     return arr[Math.floor(Math.random() * arr.length)];
   };
