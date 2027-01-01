@@ -4,9 +4,7 @@ import { test } from '@test';
 import { Report } from '@utils/report';
 import { Utils } from '@utils/utils';
 
-test('Update book via PUT method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, putBook, deleteBook }) => {
-  const book = await postBook(bookFake);
-
+test('Update book via PUT method', async ({ book, bookFakeToEdit, getBook, bookApiAssertion, putBook, deleteBook }) => {
   let putBookResponse: ApiResponse<IBook>;
   await Report.step('Assert put [Book]', async () => {
     putBookResponse = await putBook(book.body.bookingid, bookFakeToEdit);
@@ -53,9 +51,7 @@ test('Update book not found via PUT method > Validation [405 method is not allow
   });
 });
 
-test('Update identical book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
-  const book = await postBook(bookFake);
-
+test('Update identical book via PATCH method', async ({ book, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
   let patchBookResponse: ApiResponse<IBook>;
   await Report.step('Assert patch [Book]', async () => {
     patchBookResponse = await patchBook(book.body.bookingid, bookFakeToEdit);
@@ -73,8 +69,7 @@ test('Update identical book via PATCH method', async ({ postBook, bookFake, book
   });
 });
 
-test('Update full book via PATCH method', async ({ postBook, bookFake, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
-  const book = await postBook(bookFake);
+test('Update full book via PATCH method', async ({ book, bookFakeToEdit, getBook, bookApiAssertion, patchBook, deleteBook }) => {
   Object.assign(book.body.booking, Utils.getRandomProperty(bookFakeToEdit.booking));
 
   let patchBookResponse: ApiResponse<IBook>;

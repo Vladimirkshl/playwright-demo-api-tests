@@ -2,9 +2,7 @@ import { ApiResponse, ResponseParsed } from '@constants/api/api';
 import { test } from '@test';
 import { Report } from '@utils/report';
 
-test('Delete book', async ({ postBook, bookFake, getBook, bookApiAssertion, deleteBook }) => {
-  const book = await postBook(bookFake);
-
+test('Delete book', async ({ book, getBook, bookApiAssertion, deleteBook }) => {
   let deleteBookResponse: ApiResponse<ResponseParsed>;
   await Report.step('Delete [Book]', async () => {
     deleteBookResponse = await deleteBook(book.body.bookingid);
